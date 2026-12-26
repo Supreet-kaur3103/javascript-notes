@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Visual Revision</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/lab.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="sidebar">
+        <a class="brand" href="#home"><span class="brand-mark">JS</span><span>Visual<br>Revision</span></a>
+        <p class="side-label">STUDY TOPICS</p>
+        <nav aria-label="Revision topics">
+            <a class="nav-title" href="#coercion"><span class="nav-number">01</span> Type conversion</a>
+            <a class="nav-link" href="#operators">Arithmetic &amp; coercion</a>
+            <a class="nav-link" href="#converters">Number &amp; parsing</a>
+            <a class="nav-link" href="#nan">NaN &amp; undefined</a>
+            <a class="nav-link" href="#equality">Equality</a>
+            <a class="nav-link" href="#conditional">Discount logic</a>
+            <a class="nav-title" href="#truthy"><span class="nav-number">02</span> Truthy &amp; falsy</a>
+            <a class="nav-link" href="#booleans">Boolean &amp; NOT</a>
+            <a class="nav-link" href="#membership">AND &amp; OR</a>
+            <a class="nav-link" href="#short-circuit">Short-circuiting &amp; ??</a>
+            <a class="nav-title" href="#quiz"><span class="nav-number">✓</span> Test yourself</a>
+        </nav>
+        <div class="side-bottom">
+            <a href="README.md">Repository guide ↗</a>
+            <a href="notes/quick-reference.md">Quick reference ↗</a>
+        </div>
+    </aside>
+
+    <main id="main">
+        <header id="home" class="hero">
+            <div class="eyebrow"><span class="dot"></span> HANDS-ON LEARNING</div>
+            <h1>JavaScript, <em>visually.</em></h1>
+            <p>Experiment with values, see how JavaScript thinks, then type the code yourself.</p>
+            <div class="hero-actions"><a class="primary" href="#operators">Start experimenting <span>→</span></a><a class="secondary" href="#quiz">Test my knowledge</a></div>
+            <div class="hero-art" aria-hidden="true"><span class="hero-token token-a">"25"</span><span class="hero-op">−</span><span class="hero-token token-b">5</span><span class="hero-arrow">↓</span><span class="hero-result">20<span>number</span></span></div>
+        </header>
+
+        <section id="coercion" class="topic">
+            <div class="section-heading"><div><span class="topic-index">TOPIC 01</span><h2>Type coercion &amp; conversion</h2></div><a class="text-link" href="notes/01-type-coercion.md">Read notes ↗</a></div>
+
+            <article class="panel" id="operators">
+                <div class="panel-head"><div><h3>Arithmetic playground</h3><p>Choose an operator. Notice when a string becomes a number.</p></div><span class="tag">Interactive</span></div>
+                <div class="experiment-grid">
+                    <div class="controls">
+                        <label for="operand-a">Left operand
+                            <select id="operand-a" class="value-select"></select>
+                        </label>
+                        <label for="arithmetic-op">Operator
+                            <select id="arithmetic-op"><option>+</option><option>-</option><option>*</option><option>/</option></select>
+                        </label>
+                        <label for="operand-b">Right operand
+                            <select id="operand-b" class="value-select"></select>
+                        </label>
+                    </div>
+                    <div class="flow">
+                        <div class="operand-flow">
+                            <div class="value-box string" id="arith-left"></div><span class="op" id="arith-symbol">+</span><div class="value-box number" id="arith-right"></div>
+                        </div>
+                        <div class="arrow-down">↓</div>
+                        <div class="decision" id="arith-explanation"></div>
+                        <div class="arrow-down">↓</div>
+                        <div class="result" id="arith-result" aria-live="polite"></div>
+                    </div>
+                </div>
+                <div class="tip"><strong>Remember:</strong> when a primitive string is involved, <code>+</code> concatenates. The other arithmetic operators here use numeric conversion.</div>
+            </article>
+
+            <article class="panel" id="converters">
+                <div class="panel-head"><div><h3>Number(), parseInt() &amp; parseFloat()</h3><p>Type a string or choose a common input.</p></div></div>
+                <label for="conversion-value">String input</label>
+                <input id="conversion-value" value="25.50px"><p id="conversion-source" class="source-type"></p>
+                <div class="preset" id="convert-presets"></div>
+                <div class="three-grid" id="conversion-output" aria-live="polite"></div>
+            </article>
+
+            <div class="two-grid">
+                <article class="panel" id="nan">
+                    <h3>NaN is a numeric value</h3>
+                    <p>Follow the failed numeric conversion.</p>
+                    <div class="vertical-flow"><div class="value-box string"><strong>"apple"</strong><small>string</small></div><span class="arrow-down">↓</span><div class="decision">Number("apple")</div><span class="arrow-down">↓</span><div class="value-box bad"><strong>NaN</strong><small>invalid numeric result</small></div><span class="arrow-down">↓</span><div class="result"><strong>"number"</strong><small>typeof NaN</small></div></div>
+                    <p class="tip"><code>Number.isNaN(NaN)</code> → <strong>true</strong></p>
+                </article>
+                <article class="panel" id="equality">
+                    <h3>Loose vs strict equality</h3><p>Compare any two values.</p>
+                    <div class="two-grid compact">
+                        <label for="equal-a">Left<select id="equal-a" class="value-select"></select></label>
+                        <label for="equal-b">Right<select id="equal-b" class="value-select"></select></label>
+                    </div>
+                    <div class="compare-code" id="equality-values"></div>
+                    <div class="two-grid compact">
+                        <div class="result compare-result"><span>==</span><small>loose</small><strong id="loose-result"></strong></div>
+                        <div class="result compare-result"><span>===</span><small>strict</small><strong id="strict-result"></strong></div>
+                    </div>
+                    <p class="tip">Prefer <code>===</code> in application code.</p>
+                </article>
+            </div>
+
+            <article class="panel" id="conditional">
+                <div class="panel-head"><div><h3>Shopify checkout: tiered discounts</h3><p>Change the quantity and watch the conditional branches.</p></div><span class="tag">Context example</span></div>
+                <div class="experiment-grid">
+                    <div class="controls">
+                        <label for="quantity">Quantity <output id="quantity-label">7</output></label>
+                        <input type="range" min="1" max="15" value="7" id="quantity">
+                        <div class="range-label"><span>1</span><span>5</span><span>10</span><span>15</span></div>
+                        <div class="order-line"><span>Unit price</span><b>£50</b></div>
+                        <div class="order-line"><span>Subtotal</span><b id="subtotal"></b></div>
+                        <div class="order-line"><span>Discount</span><b id="discount-percent"></b></div>
+                        <div class="order-total"><span>Final total</span><strong id="final-total"></strong></div>
+                    </div>
+                    <div class="branch-list" id="branch-list">
+                        <div class="branch" data-branch="0"><code>if (qty &gt;= 10)</code><span>20% off</span><small></small></div>
+                        <div class="branch" data-branch="1"><code>else if (qty &gt;= 5)</code><span>10% off</span><small></small></div>
+                        <div class="branch" data-branch="2"><code>else</code><span>0% off</span><small></small></div>
+                    </div>
+                </div>
+                <div class="tip">Always check the highest threshold first, and include the boundary with <code>&gt;=</code>.</div>
+                <details><summary>See the JavaScript</summary><pre><code>if (qty &gt;= 10) {
+    discount = 20;
+} else if (qty &gt;= 5) {
+    discount = 10;
+} else {
+    discount = 0;
+}
+subtotal -= (subtotal * discount) / 100;</code></pre></details>
+            </article>
+
+            <article class="panel">
+                <h3>Execution simulator: independent if statements</h3>
+                <p>Step through the code and watch the value in memory change.</p>
+                <div class="experiment-grid">
+                    <div id="step-code" class="code-display"></div>
+                    <div class="flow"><div class="value-box number"><strong>12</strong><small>qty after declaration</small></div><div class="arrow-down">↓</div><div class="result"><small>discount in memory</small><strong id="step-value"></strong></div><p id="step-explain"></p></div>
+                </div>
+                <div class="button-row"><button id="step-reset" class="button-light">Reset</button><button id="step-prev" class="button-light">Previous</button><button id="step-next" class="primary">Next step →</button><span id="step-count"></span></div>
+                <div class="tip">Separate <code>if</code> statements can both run. An <code>else if</code> chain stops at the first matching branch.</div>
+            </article>
+        </section>
+
+        <section id="truthy" class="topic">
+            <div class="section-heading"><div><span class="topic-index">TOPIC 02</span><h2>Truthy, falsy &amp; logical operators</h2></div><a class="text-link" href="notes/02-truthy-falsy.md">Read notes ↗</a></div>
+
+            <article class="panel" id="booleans">
+                <div class="panel-head"><div><h3>Boolean, NOT &amp; double NOT</h3><p>Select a value to see its truthiness and the effect of reversing it.</p></div><span class="tag">Interactive</span></div>
+                <div class="preset" id="boolean-presets"></div>
+                <div class="vertical-flow" id="boolean-flow"></div>
+                <div class="tip"><strong>Remember:</strong> <code>"false"</code>, <code>"0"</code> and <code>" "</code> are non-empty strings, so they are truthy.</div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head"><div><h3>Registration form</h3><p>See why <code>!username</code> and <code>username != false</code> differ.</p></div><span class="tag">Context example</span></div>
+                <label for="username">Username</label><input id="username" placeholder="Enter a name, 0, false or a space">
+                <div class="preset" id="username-presets"></div>
+                <div class="two-grid compact">
+                    <div class="result"><small>Using !username</small><strong id="registration-correct"></strong></div>
+                    <div class="result"><small>Using username != false</small><strong id="registration-loose"></strong></div>
+                </div>
+                <div class="tip">Basic truthiness allows a space. For real names, use <code>!username.trim()</code> to reject whitespace-only input.</div>
+            </article>
+
+            <article class="panel" id="membership">
+                <div class="panel-head"><div><h3>Membership discount: AND vs OR</h3><p>Both conditions must be met to qualify for a 15% discount.</p></div><span class="tag">Context example</span></div>
+                <div class="experiment-grid">
+                    <div class="controls">
+                        <label class="check-label"><input id="is-member" type="checkbox" checked> Registered member</label>
+                        <label for="cart-amount">Cart total <output id="cart-label">£120</output></label>
+                        <input id="cart-amount" type="range" min="0" max="200" step="10" value="120">
+                        <div class="range-label"><span>£0</span><span>£100</span><span>£200</span></div>
+                        <div class="order-total"><span>Final total (AND)</span><strong id="member-total"></strong></div>
+                    </div>
+                    <div class="flow">
+                        <div class="operand-flow"><div class="value-box" id="member-cond"></div><div class="value-box" id="amount-cond"></div></div>
+                        <div class="arrow-down">↓</div>
+                        <div class="two-grid compact">
+                            <div class="result"><small>AND &amp;&amp;</small><strong id="and-eligibility"></strong></div>
+                            <div class="result"><small>OR ||</small><strong id="or-eligibility"></strong></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel" id="short-circuit">
+                <div class="panel-head"><div><h3>Short-circuit evaluation</h3><p>These operators return operands, not necessarily booleans.</p></div><span class="tag">Interactive</span></div>
+                <div class="experiment-grid">
+                    <div class="controls">
+                        <label for="logic-a">Left operand<select id="logic-a" class="value-select"></select></label>
+                        <label for="logic-op">Operator<select id="logic-op"><option value="&&">&amp;&amp; AND</option><option value="||">|| OR</option><option value="??">?? Nullish coalescing</option></select></label>
+                        <label for="logic-b">Right operand<select id="logic-b" class="value-select"></select></label>
+                    </div>
+                    <div class="flow" id="logic-flow"></div>
+                </div>
+                <div class="tip"><strong>&amp;&amp;</strong> returns first falsy or last. <strong>||</strong> returns first truthy or last. <strong>??</strong> uses the fallback only for null or undefined.</div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-head"><div><h3>Product data: choose a safe fallback</h3><p>Missing image and unknown stock are different problems.</p></div><span class="tag">Context example</span></div>
+                <div class="two-grid">
+                    <div>
+                        <label for="product-image">Product image filename</label>
+                        <input id="product-image" placeholder="e.g. phone.jpg">
+                        <div class="mini-visual"><div class="file-icon" aria-hidden="true">▧</div><div><small>productImage || "placeholder.jpg"</small><strong id="image-fallback"></strong></div></div>
+                    </div>
+                    <div>
+                        <label for="stock-value">Stock count</label>
+                        <select id="stock-value"><option value="0">0</option><option value="5">5</option><option value="null">null</option><option value="undefined">undefined</option></select>
+                        <div class="two-grid compact">
+                            <div class="result"><small>stock || "Unknown"</small><strong id="stock-or"></strong></div>
+                            <div class="result"><small>stock ?? "Unknown"</small><strong id="stock-nullish"></strong></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="quiz" class="topic">
+            <div class="section-heading"><div><span class="topic-index">PRACTISE</span><h2>Predict the output</h2></div><span class="quiz-score" id="quiz-score">0 / 18 correct</span></div>
+            <article class="panel">
+                <p>Choose an output, then check the explanation. Retry any question.</p>
+                <div class="quiz-top"><div class="quiz-progress"><span id="quiz-progress"></span></div><span id="quiz-number"></span></div>
+                <pre class="quiz-code"><code id="quiz-expression"></code></pre>
+                <div class="quiz-answers" id="quiz-answers"></div>
+                <div id="quiz-feedback" class="quiz-feedback" aria-live="polite">Select your prediction.</div>
+                <div class="button-row"><button id="quiz-reset" class="button-light">Restart</button><button id="quiz-prev" class="button-light">Previous</button><button id="quiz-next" class="primary">Next question →</button></div>
+            </article>
+            <article class="panel practice">
+                <h3>Now type code in VS Code</h3>
+                <div class="practice-list">
+                    <a href="exercises/01-type-coercion.js"><span>01</span><div><strong>Checkout &amp; discount tiers</strong><small>Conversions, arithmetic and conditionals</small></div><span>↗</span></a>
+                    <a href="exercises/02-truthy-falsy.js"><span>02</span><div><strong>Registration &amp; membership</strong><small>Boolean validation and logical operators</small></div><span>↗</span></a>
+                    <a href="exercises/03-mixed-challenge.js"><span>03</span><div><strong>Mixed storefront challenge</strong><small>Combine both revision topics</small></div><span>↗</span></a>
+                </div>
+                <p>Write your own solutions before opening the <a href="README.md">repository guide</a> for the answer files.</p>
+            </article>
+        </section>
+        <footer>JavaScript Visual Revision · Topics 01–02 · No dependencies, just HTML, CSS and JavaScript.</footer>
+    </main>
+</body>
+</html>
