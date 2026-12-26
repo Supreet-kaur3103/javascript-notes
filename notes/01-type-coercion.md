@@ -192,3 +192,7 @@ Independent if blocks are each checked. In an if/else-if chain, remaining condit
 - [Type your own solutions](../exercises/01-type-coercion.js).
 - [Compare with answers only afterwards](../solutions/01-type-coercion.js).
 - Open the interactive lab in your browser for the visual converters and conditional execution simulator.
+
+## Topic assessment
+
+[Open the dedicated assessment portal](../assessments/index.html#01) in your local browser or on GitHub Pages. Practice for immediate feedback or choose a timed/untimed mock test.

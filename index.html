@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>JavaScript Visual Revision</title>
+    <title>JavaScript Notes · Visual Revision</title>
     <link rel="stylesheet" href="assets/styles.css">
     <script src="assets/lab.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <aside class="sidebar">
-        <a class="brand" href="#home"><span class="brand-mark">JS</span><span>Visual<br>Revision</span></a>
+        <a class="brand" href="#home"><span class="brand-mark">JS</span><span>JavaScript<br>Notes</span></a>
         <p class="side-label">STUDY TOPICS</p>
         <nav aria-label="Revision topics">
             <a class="nav-title" href="#coercion"><span class="nav-number">01</span> Type conversion</a>
@@ -23,7 +23,8 @@
             <a class="nav-link" href="#booleans">Boolean &amp; NOT</a>
             <a class="nav-link" href="#membership">AND &amp; OR</a>
             <a class="nav-link" href="#short-circuit">Short-circuiting &amp; ??</a>
-            <a class="nav-title" href="#quiz"><span class="nav-number">✓</span> Test yourself</a>
+            <a class="nav-title" href="assessments/index.html"><span class="nav-number">✓</span> Assessment portal</a>
+            <a class="nav-link" href="#quiz">Quick recall quiz</a>
         </nav>
         <div class="side-bottom">
             <a href="README.md">Repository guide ↗</a>
@@ -36,7 +37,7 @@
             <div class="eyebrow"><span class="dot"></span> HANDS-ON LEARNING</div>
             <h1>JavaScript, <em>visually.</em></h1>
             <p>Experiment with values, see how JavaScript thinks, then type the code yourself.</p>
-            <div class="hero-actions"><a class="primary" href="#operators">Start experimenting <span>→</span></a><a class="secondary" href="#quiz">Test my knowledge</a></div>
+            <div class="hero-actions"><a class="primary" href="#operators">Start experimenting <span>→</span></a><a class="secondary" href="assessments/index.html">Assessment portal →</a></div>
             <div class="hero-art" aria-hidden="true"><span class="hero-token token-a">"25"</span><span class="hero-op">−</span><span class="hero-token token-b">5</span><span class="hero-arrow">↓</span><span class="hero-result">20<span>number</span></span></div>
         </header>
 
@@ -139,6 +140,7 @@ subtotal -= (subtotal * discount) / 100;</code></pre></details>
                 <div class="button-row"><button id="step-reset" class="button-light">Reset</button><button id="step-prev" class="button-light">Previous</button><button id="step-next" class="primary">Next step →</button><span id="step-count"></span></div>
                 <div class="tip">Separate <code>if</code> statements can both run. An <code>else if</code> chain stops at the first matching branch.</div>
             </article>
+            <article class="panel assessment-cta"><div><h3>Ready to test Topic 01?</h3><p>34 trick, theory and debugging questions + 2 coding challenges. Practise or take a scored mock test.</p></div><a class="primary" href="assessments/index.html#01">Take Topic 01 assessment →</a></article>
         </section>
 
         <section id="truthy" class="topic">
@@ -214,12 +216,13 @@ subtotal -= (subtotal * discount) / 100;</code></pre></details>
                     </div>
                 </div>
             </article>
+            <article class="panel assessment-cta"><div><h3>Ready to test Topic 02?</h3><p>34 trick, theory and debugging questions + 3 coding challenges. Review your score and retry mistakes.</p></div><a class="primary" href="assessments/index.html#02">Take Topic 02 assessment →</a></article>
         </section>
 
         <section id="quiz" class="topic">
-            <div class="section-heading"><div><span class="topic-index">PRACTISE</span><h2>Predict the output</h2></div><span class="quiz-score" id="quiz-score">0 / 18 correct</span></div>
+            <div class="section-heading"><div><span class="topic-index">PRACTISE</span><h2>Quick recall: predict the output</h2></div><span class="quiz-score" id="quiz-score">0 / 18 correct</span></div>
             <article class="panel">
-                <p>Choose an output, then check the explanation. Retry any question.</p>
+                <p>Choose an output, then check the explanation. For a full topic test, open the <a href="assessments/index.html">assessment portal</a>.</p>
                 <div class="quiz-top"><div class="quiz-progress"><span id="quiz-progress"></span></div><span id="quiz-number"></span></div>
                 <pre class="quiz-code"><code id="quiz-expression"></code></pre>
                 <div class="quiz-answers" id="quiz-answers"></div>
@@ -236,7 +239,7 @@ subtotal -= (subtotal * discount) / 100;</code></pre></details>
                 <p>Write your own solutions before opening the <a href="README.md">repository guide</a> for the answer files.</p>
             </article>
         </section>
-        <footer>JavaScript Visual Revision · Topics 01–02 · No dependencies, just HTML, CSS and JavaScript.</footer>
+        <footer>JavaScript Notes · Topics 01–02 · No dependencies, just HTML, CSS and JavaScript.</footer>
     </main>
 </body>
 </html>

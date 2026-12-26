@@ -169,3 +169,7 @@ Note: `??` does not validate NaN or other invalid data. Mixing it directly with 
 - [Type your own solutions](../exercises/02-truthy-falsy.js).
 - [Compare with answers afterwards](../solutions/02-truthy-falsy.js).
 - [Mixed project challenge](../exercises/03-mixed-challenge.js).
+
+## Topic assessment
+
+[Open the dedicated assessment portal](../assessments/index.html#02) in your local browser or on GitHub Pages. Practice for immediate feedback or choose a timed/untimed mock test.
