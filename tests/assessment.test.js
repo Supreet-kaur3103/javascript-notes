@@ -54,7 +54,7 @@ test("every executable output question matches real JavaScript output", () => {
     for(const q of bank.questions.filter(q=>q[2]==="Output")){
       const output=[];
       const console={log:(...args)=>output.push(args.map(display).join(", "))};
-      vm.runInNewContext(q[3],{console},{timeout:1000});
+      vm.runInNewContext(q[3],{console,structuredClone},{timeout:1000});
       assert.equal(output.join("\n"),q[4][q[5]], q[0]+" "+q[3]);
       count++;
     }
@@ -67,7 +67,7 @@ const portalSource = fs.readFileSync(path.join(root, "portal.js"), "utf8");
 const workerSource = portalSource.slice(portalSource.indexOf("function workerMain(){"),portalSource.indexOf("function runCode("));
 function grade(q,code){
   let result;
-  const worker=vm.createContext({postMessage:x=>{result=x;},onmessage:null});
+  const worker=vm.createContext({postMessage:x=>{result=x;},onmessage:null,structuredClone});
   vm.runInContext(workerSource+"\nworkerMain();",worker);
   worker.onmessage({data:{code,functionName:q.functionName,tests:q.tests}});
   return result;

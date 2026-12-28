@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic 03 · Arrays | JavaScript Notes</title>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/arrays.css">
+<script src="assets/arrays.js" defer></script>
+</head>
+<body class="arrays-page">
+<a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark">JS</span><span>JavaScript<br>Notes</span></a>
+<p class="side-label">STUDY TOPICS</p>
+<nav aria-label="Revision topics">
+<a class="nav-title" href="index.html#coercion"><span class="nav-number">01</span> Type conversion</a>
+<a class="nav-title" href="index.html#truthy"><span class="nav-number">02</span> Truthy &amp; falsy</a>
+<a class="nav-title current" href="#home"><span class="nav-number">03</span> Arrays</a>
+<a class="nav-link" href="#indexes">Indexes &amp; types</a>
+<a class="nav-link" href="#mutation">Mutation &amp; returns</a>
+<a class="nav-link" href="#slices">Slice &amp; splice</a>
+<a class="nav-link" href="#search">Searching &amp; cart</a>
+<a class="nav-link" href="#combine">Combining &amp; nesting</a>
+<a class="nav-link" href="#copies">References &amp; copies</a>
+<a class="nav-link" href="#destructure">Destructuring</a>
+<a class="nav-link" href="#strings">Join &amp; split</a>
+<a class="nav-link" href="#sorting">Sort &amp; reverse</a>
+<a class="nav-link" href="#fill">Fill &amp; Array.from</a>
+<a class="nav-title" href="assessments/index.html#03"><span class="nav-number">✓</span> Topic assessment</a>
+</nav>
+<div class="side-bottom"><a href="notes/03-arrays.md">Read notes ↗</a><a href="exercises/03-arrays.js">Coding exercises ↗</a></div>
+</aside>
+<main id="main">
+<header class="hero array-hero" id="home">
+<div class="eyebrow"><span class="dot"></span> TOPIC 03 · ARRAY FUNDAMENTALS</div>
+<h1>Arrays, <em>visually.</em></h1>
+<p>See how indexes, method returns and references work. Experiment first, then write the code yourself.</p>
+<div class="hero-actions"><a class="primary" href="#indexes">Start visual revision →</a><a class="secondary" href="assessments/index.html#03">Topic 03 assessment</a></div>
+</header>
+<section class="topic">
+<div class="section-heading"><div><span class="topic-index">01 · ACCESS</span><h2>Indexes &amp; array types</h2></div><a class="text-link" href="notes/03-arrays.md">Read notes ↗</a></div>
+<article class="panel" id="indexes"><div class="panel-head"><div><h3>Find an element</h3><p>Choose an index and compare bracket notation with at().</p></div><span class="tag">Interactive</span></div>
+<div id="index-cells" class="array-cells"></div>
+<label for="array-index">Index <output id="array-index-value"></output></label><input type="range" id="array-index" min="-6" max="5" value="-1">
+<div class="two-grid compact array-gap"><div class="result neutral"><small id="bracket-label"></small><strong id="bracket-result"></strong></div><div class="result"><small id="at-label"></small><strong id="at-result"></strong></div></div>
+<div class="tip">Length: 5. Last index: 4. Missing indexes return undefined; at() supports negative indexes.</div>
+<label for="type-value" class="array-gap">Check a value</label><select id="type-value"><option value="array">["iPhone", "iPad"]</option><option value="object">{ name: "iPhone" }</option><option value="string">"iPhone"</option><option value="number">100</option><option value="null">null</option><option value="empty">[]</option></select>
+<div class="two-grid compact array-gap"><div class="result neutral"><small>typeof</small><strong id="type-result"></strong></div><div class="result"><small>Array.isArray</small><strong id="is-array-result"></strong></div></div>
+</article>
+</section>
+
+<section class="topic">
+<div class="section-heading"><div><span class="topic-index">02 · MUTATION</span><h2>Add, remove &amp; replace</h2></div></div>
+<article class="panel" id="mutation"><div class="panel-head"><div><h3>Array mutation simulator</h3><p>Use the methods, then compare the modified array with the returned value.</p></div><span class="tag">Interactive</span></div>
+<div id="mutation-cells" class="array-cells"></div>
+<div class="two-grid compact"><label>Item<input id="mutation-item" value="MacBook"></label><label>Replace index<input type="number" id="replace-index" value="1" min="0"></label></div>
+<div class="array-actions"><button data-operation="push">push() · Add end</button><button data-operation="pop">pop() · Remove end</button><button data-operation="unshift">unshift() · Add start</button><button data-operation="shift">shift() · Remove start</button><button data-operation="replace">Replace index</button><button data-operation="reset">Reset</button></div>
+<div class="decision" id="mutation-code">const products = ["iPhone","Samsung","iPad"];</div><div class="two-grid compact array-gap"><div class="result neutral"><small>Current length</small><strong id="mutation-length"></strong></div><div class="result"><small>Returned value</small><strong id="mutation-return"></strong></div></div>
+<div class="tip">push and unshift return the new length; pop and shift return the removed element. All change the array. A const array can be mutated.</div>
+</article>
+<article class="panel" id="slices"><h3>Slice versus splice</h3><p>Same first argument, different second argument. Try negative indexes and insertions.</p>
+<div id="slice-cells" class="array-cells"></div>
+<div class="two-grid compact"><label>Start index <output id="slice-start-label"></output><input id="slice-start" type="range" min="-5" max="5" value="1"></label><label>Second argument <output id="slice-end-label"></output><input id="slice-end" type="range" min="0" max="5" value="3"></label></div>
+<label>Optional splice insertion (blank = none)<input id="splice-item" placeholder="e.g. 99" type="number"></label>
+<div class="two-grid compact array-gap"><div class="array-comparison"><code id="slice-code"></code><div class="result"><small>Returned array</small><strong id="slice-result"></strong></div><div class="result neutral"><small>Original remains</small><strong id="slice-original"></strong></div></div><div class="array-comparison"><code id="splice-code"></code><div class="result"><small>Removed array</small><strong id="splice-return"></strong></div><div class="result neutral"><small>Original after mutation</small><strong id="splice-modified"></strong></div></div></div>
+<div class="tip">slice(start, end) excludes the end; splice(start, count) removes that many items. Set count to zero to insert without removal.</div>
+</article>
+</section>
+
+<section class="topic" id="search">
+<div class="section-heading"><div><span class="topic-index">03 · SEARCH</span><h2>Find products &amp; prevent duplicates</h2></div></div>
+<article class="panel"><h3>indexOf(), lastIndexOf(), includes()</h3><p>Try Apple, Mango, apple or Banana.</p><label>Search<input id="search-value" value="Apple"></label><div class="array-cells" id="search-cells"></div>
+<div class="three-grid"><div class="result"><small>indexOf</small><strong id="first-index"></strong></div><div class="result"><small>lastIndexOf</small><strong id="last-index"></strong></div><div class="result"><small>includes</small><strong id="includes-result"></strong></div></div>
+<div class="two-grid compact array-gap"><div class="result neutral"><small>Incorrect: Boolean(indexOf(...))</small><strong id="incorrect-search"></strong></div><div class="result"><small>Correct: index !== -1</small><strong id="correct-search"></strong></div></div><div class="tip">Index 0 is falsy. Index -1 is truthy. Never use if(index) as a found check.</div>
+</article>
+<article class="panel"><h3>Shopping cart</h3><div class="array-cells" id="cart-cells"></div><label>Product<select id="cart-product"><option>iPhone</option><option>iPad</option><option>Samsung</option><option>MacBook</option><option>AirPods</option></select></label><div class="array-actions"><button id="cart-add">Add to cart</button><button id="cart-remove">Remove selected product</button><button id="cart-reset">Reset cart</button></div><div class="decision" id="cart-message">Use includes() to prevent duplicates.</div></article>
+</section>
+
+<section class="topic" id="combine">
+<div class="section-heading"><div><span class="topic-index">04 · COMBINE</span><h2>Combine arrays &amp; access nested data</h2></div></div>
+<article class="panel"><h3>Flat or nested?</h3><p>a = [10, 20] · b = [30, 40]</p><label>Expression<select id="combine-mode"><option value="concat">a.concat(b, 50)</option><option value="spread">[...a, ...b, 50]</option><option value="nested">[a, b]</option></select></label><div class="array-cells" id="combine-cells"></div><div class="result"><small>Length</small><strong id="combine-length"></strong></div><div class="tip">concat and spread create a new outer array. [a,b] stores two arrays as elements.</div></article>
+<article class="panel"><h3>Nested category picker</h3><p>Select category first, then an item within it. Add to the selected inner array.</p><div class="nested-cells" id="category-cells"></div><div class="two-grid compact"><label>Outer index<select id="category-index"><option>0</option><option selected>1</option><option>2</option></select></label><label>Inner index<select id="item-index"></select></label></div><div class="result array-gap"><small id="category-expression"></small><strong id="category-result"></strong></div><div class="array-actions"><button id="category-add">Push "MacBook" to selected category</button><button id="category-reset">Reset</button></div><div class="decision" id="category-lengths"></div></article>
+</section>
+
+<section class="topic" id="copies">
+<div class="section-heading"><div><span class="topic-index">05 · MEMORY</span><h2>References &amp; shallow versus deep copies</h2></div></div>
+<article class="panel"><h3>Memory playground</h3><p>Three ways to create b. Push into the first inner array or append an outer element.</p><label>Copy method<select id="copy-mode"><option value="ref">b = a</option><option value="spread" selected>b = [...a]</option><option value="slice">b = a.slice()</option><option value="deep">b = structuredClone(a)</option></select></label>
+<div id="memory-diagram" class="memory-diagram" role="img" aria-label="Array memory references"></div>
+<div class="two-grid compact"><div class="result neutral"><small>a === b</small><strong id="outer-equality"></strong></div><div class="result"><small>a[0] === b[0]</small><strong id="inner-equality"></strong></div></div>
+<div class="array-actions"><button id="copy-inner">b[0].push(50)</button><button id="copy-outer">b.push([60])</button><button id="copy-reset">Reset</button></div><div class="tip" id="copy-explanation"></div></article>
+</section>
+
+<section class="topic" id="destructure">
+<div class="section-heading"><div><span class="topic-index">06 · EXTRACT</span><h2>Destructuring &amp; rest</h2></div></div>
+<article class="panel"><h3>Assign variables from positions</h3><div class="array-cells" id="destructure-cells"></div><label>Expression<select id="destructure-mode"><option value="normal">const [a,b] = prices</option><option value="skip">const [a,,b] = prices</option><option value="rest">const [a,...b] = prices</option><option value="mixed">const [a,,c,...b] = prices</option></select></label><div class="three-grid" id="destructure-result"></div><div class="tip">The rest operator collects remaining elements into a new array. Source length stays the same.</div></article>
+</section>
+
+<section class="topic" id="strings">
+<div class="section-heading"><div><span class="topic-index">07 · CONVERT</span><h2>Join &amp; split</h2></div></div>
+<article class="panel"><h3>Product tags converter</h3><label>Text<input id="tag-string" value="Apple,Mobile,Refurbished"></label><label>Separator<select id="tag-separator"><option value=",">Comma</option><option value="-">Hyphen</option><option value=" ">Space</option><option value="">Empty string</option></select></label><div class="decision array-gap">text.split(separator) →</div><div class="array-cells" id="tag-cells"></div><div class="decision">array.join(separator) →</div><div class="result array-gap"><small>Returned string</small><strong id="tag-result"></strong></div><div class="array-actions"><button id="tag-update">Add Sale, remove Mobile</button><button id="tag-reset">Reset tags</button></div><div class="tip">join is an array method. split is a string method. Use indexOf !== -1 before removing a tag.</div></article>
+</section>
+
+<section class="topic" id="sorting">
+<div class="section-heading"><div><span class="topic-index">08 · ORDER</span><h2>Sort &amp; reverse</h2></div></div>
+<article class="panel"><h3>Compare sorting methods</h3><label>Comma-separated numbers<input id="sort-input" value="9,100,2,20,11"></label><div class="array-cells" id="sort-original"></div><label>Operation<select id="sort-mode"><option value="default">sort() — string comparison</option><option value="asc">sort((a,b) => a-b) — ascending</option><option value="desc">sort((a,b) => b-a) — descending</option><option value="reverse">reverse() — reverse current order</option></select></label><label class="check-label array-gap"><input type="checkbox" id="sort-copy" checked> Copy before operation</label><div class="two-grid compact array-gap"><div class="result neutral"><small>Original after operation</small><strong id="sort-after"></strong></div><div class="result"><small>Returned value</small><strong id="sort-result"></strong></div></div><div class="decision array-gap" id="sort-same"></div><div class="tip">sort and reverse mutate and return the same array they operate on. Spread first to protect original prices.</div></article>
+</section>
+<section class="topic" id="fill">
+<div class="section-heading"><div><span class="topic-index">09 · CREATE</span><h2>Fill &amp; Array.from</h2></div></div>
+<article class="panel"><h3>Fill simulator</h3><div class="array-cells" id="fill-cells"></div><label>Replacement<input id="fill-value" type="number" value="0"></label><div class="two-grid compact"><label>Start index <output id="fill-start-label"></output><input id="fill-start" type="range" min="-5" max="5" value="1"></label><label>End index <output id="fill-end-label"></output><input id="fill-end" type="range" min="-5" max="5" value="3"></label></div><div class="result array-gap"><small>Modified array, also returned</small><strong id="fill-result"></strong></div><div class="tip">End is excluded. fill returns the original array reference.</div></article>
+<article class="panel"><h3>Create an array with Array.from()</h3><label>Source<select id="from-mode"><option value="string">Iterable string</option><option value="length">Array-like length</option></select></label><div id="from-string-wrap"><label>String<input id="from-string" value="Shopify"></label></div><div id="from-length-wrap" hidden><label>Length<input id="from-length" type="number" min="0" max="12" value="3"></label><label class="check-label"><input id="from-fill" type="checkbox" checked> Fill with 0</label></div><div class="decision array-gap" id="from-code"></div><div class="array-cells" id="from-cells"></div><div class="result"><small>Length</small><strong id="from-result"></strong></div></article>
+</section>
+<article class="panel assessment-cta"><div><h3>Topic 03 assessment</h3><p>46 tricky theory and output questions + 6 coding challenges. Choose practice or mock mode.</p></div><a class="primary" href="assessments/index.html#03">Start arrays assessment →</a></article>
+<footer><a href="index.html">Back to the main revision lab</a> · <a href="notes/03-arrays.md">Arrays notes</a> · <a href="exercises/03-arrays.js">VS Code exercises</a></footer>
+</main></body></html>

@@ -48,3 +48,17 @@ These are useful reminders from our practice.
 4. Are discount thresholds in the correct order, including exact boundary values?
 5. Do I need a Boolean test, a truthy fallback, or a nullish fallback?
 6. Did I test empty, zero, missing and valid values?
+
+## Topic 03 — Arrays: common traps
+
+- [ ] Last index is length - 1, not length. Use at(-1) for negative indexing.
+- [ ] push/unshift return length, pop/shift return the removed item (arguments ignored).
+- [ ] After adding/removing an element, recalculate indexes.
+- [ ] slice(start,end) excludes end and makes a shallow copy; splice(start,count) mutates and returns removed items.
+- [ ] indexOf returns 0 for a match at the first index and -1 for missing. Compare to -1 explicitly.
+- [ ] Assignment shares a reference; spread and slice separate only the outer array; structuredClone separates ordinary nested arrays.
+- [ ] sort(), reverse() and fill() mutate and return the original array; default sort is string-based, and fill excludes the end index.
+- [ ] join makes a string; split makes an array.
+- [ ] [a,b] nests arrays; [...a,...b] combines their elements.
+
+[Arrays visual lab](../arrays.html) · [Topic 03 assessment](../assessments/index.html#03)

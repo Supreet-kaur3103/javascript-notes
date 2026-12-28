@@ -12,7 +12,7 @@ A growing JavaScript learning repository for frontend and Shopify development.
 |---|---|---|---|
 | 01 · Type coercion & conversion | [Notes](notes/01-type-coercion.md) | [Examples](examples/01-type-coercion.js) · [Exercises](exercises/01-type-coercion.js) · [Solutions](solutions/01-type-coercion.js) | [Topic 01 test](assessments/index.html#01) |
 | 02 · Truthy, falsy & logical operators | [Notes](notes/02-truthy-falsy.md) | [Examples](examples/02-truthy-falsy.js) · [Exercises](exercises/02-truthy-falsy.js) · [Solutions](solutions/02-truthy-falsy.js) | [Topic 02 test](assessments/index.html#02) |
-| 03 · Arrays | Coming next | Coming next | Coming next |
+| 03 · Arrays | [Notes](notes/03-arrays.md) · [Visual lab](arrays.html) | [Examples](examples/03-arrays.js) · [Exercises](exercises/03-arrays.js) · [Solutions](solutions/03-arrays.js) | [Topic 03 test](assessments/index.html#03) |
 
 - [Mistake tracker and cheat sheet](notes/quick-reference.md)
 - [Mixed coding challenge](exercises/03-mixed-challenge.js) · [Solution](solutions/03-mixed-challenge.js)
@@ -38,7 +38,8 @@ Each topic has its own question bank. The current banks contain:
 |---|---:|---:|---:|
 | Type coercion & conversion | 34 | 2 | 36 |
 | Truthy, falsy & logical operators | 34 | 3 | 37 |
-| **Total** | **68** | **5** | **73** |
+| Arrays | 46 | 6 | 52 |
+| **Total** | **114** | **11** | **125** |
 
 - **Practice mode:** all questions, immediate explanations, unlimited retries.
 - **Mock test:** choose 10, 20 or the full bank of theory questions plus coding tasks; answer options and theory questions are shuffled. Optional timer, flag questions, navigate freely before submitting.
@@ -52,7 +53,7 @@ Each topic has its own question bank. The current banks contain:
 
 - [x] 01 — Type coercion & conversion
 - [x] 02 — Truthy, falsy & logical operators
-- [ ] 03 — Arrays
+- [x] 03 — Arrays
 - [ ] 04 — Functions and parameters
 - [ ] 05 — Array methods
 - [ ] 06 — Objects
@@ -79,6 +80,7 @@ Open the extracted `javascript-notes` folder in VS Code. With Node.js 18+ instal
 ```bash
 node examples/01-type-coercion.js
 node examples/02-truthy-falsy.js
+node examples/03-arrays.js
 node --test tests/*.test.js
 ```
 

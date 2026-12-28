@@ -3,7 +3,7 @@
 window.REVISION_TOPICS = [
   { id: "01", title: "Type coercion & conversion", description: "Implicit and explicit conversion, NaN, equality, conditions and checkout calculations.", bank: "banks/01-type-coercion.js", lab: "../index.html#coercion", notes: "../notes/01-type-coercion.md", exercise: "../exercises/01-type-coercion.js", questionCount: 34, codingCount: 2 },
   { id: "02", title: "Truthy, falsy & logical operators", description: "Boolean conversion, NOT, AND, OR, short-circuiting, nullish fallback and form logic.", bank: "banks/02-truthy-falsy.js", lab: "../index.html#truthy", notes: "../notes/02-truthy-falsy.md", exercise: "../exercises/02-truthy-falsy.js", questionCount: 34, codingCount: 3 },
-  { id: "03", title: "Arrays" },
+  { id: "03", title: "Arrays", description: "Indexing, mutations, slicing, searching, nesting, copying, destructuring, sorting and array creation.", bank: "banks/03-arrays.js", lab: "../arrays.html", notes: "../notes/03-arrays.md", exercise: "../exercises/03-arrays.js", questionCount: 46, codingCount: 6 },
   { id: "04", title: "Functions and parameters" },
   { id: "05", title: "Array methods" },
   { id: "06", title: "Objects" },
