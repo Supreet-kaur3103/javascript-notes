@@ -62,3 +62,22 @@ These are useful reminders from our practice.
 - [ ] [a,b] nests arrays; [...a,...b] combines their elements.
 
 [Arrays visual lab](../arrays.html) · [Topic 03 assessment](../assessments/index.html#03)
+
+## Topic 04 — Functions: common traps
+
+- [ ] Missing arguments are undefined; default parameters replace undefined only, not null, false, 0 or "".
+- [ ] null * 100 is 0; undefined * 100 is NaN.
+- [ ] Use parameter names rather than hardcoding discounts.
+- [ ] console.log prints; return supplies a value and exits; no return means undefined.
+- [ ] `(a,b) => a*b` returns the product; `(a,b) => { a*b; }` returns undefined.
+- [ ] typeof f is "function"; typeof f() describes the returned value.
+- [ ] let inside the function creates a local binding; assignment can change an outer binding.
+- [ ] Rest is always an array; passing an array without spread produces a nested rest array.
+- [ ] Function declarations are hoisted; var starts undefined; let/const have TDZ (even typeof throws).
+- [ ] Pass greet as a callback; greet() executes immediately.
+- [ ] Each closure factory call creates independent state; aliases share the same closure.
+- [ ] An IIFE executes immediately. Its local variables remain scoped.
+- [ ] Passing arrays to functions shares the array reference; spread creates a shallow copy.
+- [ ] Recursion requires a reachable base case (countdown by two may skip zero).
+
+[Functions visual lab](../functions.html) · [Topic 04 assessment](../assessments/index.html#04)
